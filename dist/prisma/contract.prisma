@@ -1,0 +1,16 @@
+// use prisma-8
+
+model User {
+  id                         Uuid      @id @onCreate(uuid(7))
+  full_name                  String
+  email                      String    @unique
+  phone_number               String?
+  password_hash              String
+  is_email_verified          Boolean   @default(false)
+  verification_token_hash    String?
+  verification_token_expires DateTime?
+  reset_token_hash           String?
+  reset_token_expires        DateTime?
+  created_at                 DateTime  @onCreate(now())
+  updated_at                 DateTime  @onCreate(now()) @onUpdate(now())
+}
