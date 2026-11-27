@@ -52,7 +52,7 @@ Existing PostgreSQL data is not copied or deleted by this change. Moving existin
 
 ### Prisma Cloud / Compute
 
-The Composer setup in module.mjs deploys the API using MongoDB Atlas. It does not declare a managed PostgreSQL resource, ORM contract, or SQL migration. Its only required platform variables are MONGODB_URI and JWT_SECRET (at least 32 random bytes). Set both in the preview scope for the setup branch, and separately in production when deploying the default branch. Values saved for preview do not populate production.
+The Composer setup in module.mjs deploys the API using MongoDB Atlas. It does not declare a managed PostgreSQL resource, ORM contract, or SQL migration. Its only required platform variable is MONGODB_URI. Set it in the preview scope for preview branches, and separately in production when deploying the default branch. Values saved for preview do not populate production. Prisma generates a redacted 48-byte JWT signing key once and persists it in deployment state across redeploys. It is not generated randomly at each server restart or committed to Git. Switching an existing deployment to this generated key invalidates tokens signed with the previous key; users must log in again. Local npm start continues to use JWT_SECRET from the local environment.
 
 Compute reads its platform-assigned origin automatically for verification links. The database name is vehicle_finder and the MongoDB timeout is 30 seconds. Do not paste the Atlas password into source files or commit a dotenv file. Use a separate Atlas database/cluster for previews if they must be isolated from live data.
 

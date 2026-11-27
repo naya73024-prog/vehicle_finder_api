@@ -1,6 +1,6 @@
 // @ts-check
 import { appRoot } from "@prisma/composer";
-import { variable } from "@prisma/composer-prisma-cloud";
+import { variable, generatedParam } from "@prisma/composer-prisma-cloud";
 import service from "./service.mjs";
 
 // Enable a provider only after its real sender and credentials are available.
@@ -10,7 +10,8 @@ const emailMode = "disabled";
 export default appRoot("finder-api", ({ provision }) => {
   const input = {
     mongoUri: provision(variable.secret({ name: "MONGODB_URI" })),
-    jwtSecret: provision(variable.secret({ name: "JWT_SECRET" })),
+    // Generated once by Prisma and persisted across redeploys, never in Git.
+    jwtSecret: generatedParam({ bytes: 48, redacted: true }),
     mongoDbName: "vehicle_finder",
     emailProvider: emailMode,
   };
