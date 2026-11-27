@@ -161,7 +161,7 @@ function createOpenApi(config) {
         Readiness: bodySchema({ status: { type: "string", enum: ["ok"] }, database: { type: "string", enum: ["connected"] } }),
         ServerStatus: bodySchema({
           status: { type: "string", enum: ["running"] }, message: { type: "string" }, service: { type: "string" }, version: { type: "string" },
-          environment: { type: "string" }, platform: { type: "string", enum: ["standalone", "railway", "render"] },
+          environment: { type: "string" }, platform: { type: "string", enum: ["standalone", "railway", "render", "compute"] },
           baseUrl: { type: "string", format: "uri" }, host: { type: "string" }, port: { type: "integer", minimum: 1, maximum: 65535 },
           runtime: { type: "string" }, framework: { type: "string" }, uptimeSeconds: { type: "integer", minimum: 0 }, timestamp: { type: "string", format: "date-time" },
           health: { type: "string" }, docs: { type: "string" }, openapi: { type: "string" },

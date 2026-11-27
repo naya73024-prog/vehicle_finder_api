@@ -7,6 +7,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const dist = path.join(root, "dist");
 
+if (dist !== path.join(root, "dist")) throw new Error("Unexpected build directory");
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 
@@ -22,7 +23,6 @@ const entries = [
   "routes",
   "services",
   "utils",
-  "prisma",
   "service.mjs",
   "compute.mjs",
 ];

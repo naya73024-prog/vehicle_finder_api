@@ -18,7 +18,6 @@
   "dependencies": {
     "@prisma/composer": "0.40.0",
     "@prisma/composer-prisma-cloud": "0.40.0",
-    "@prisma/orm-postgres": "8.0.0-rc.25",
     "arktype": "^2.2.3",
     "bcrypt": "^6.0.0",
     "dotenv": "^18.0.8",
@@ -27,7 +26,6 @@
     "jsonwebtoken": "^9.0.3",
     "mongodb": "^7.9.1",
     "nodemailer": "^10.2.0",
-    "pg": "^8.22.0",
     "swagger-ui-express": "^5.0.1"
   },
   "engines": {
@@ -35,7 +33,6 @@
   },
   "devDependencies": {
     "@apidevtools/swagger-parser": "^13.1.0",
-    "@types/pg": "^8.20.0",
     "prisma": "8.0.0-rc.35"
   },
   "overrides": {

@@ -2,15 +2,15 @@
 // binding and input from the Composer service declaration (service.mjs),
 // never from environment variables or files.
 import { createApp } from "./app.js";
-import { createPgDatabase } from "./config/dbPg.js";
-import { createPgUserModel } from "./models/UserPg.js";
+import { createDatabase } from "./config/db.js";
+import { loadDatabaseConfig } from "./config/env.js";
 import { createEmailService } from "./services/emailService.js";
 import logger from "./utils/logger.js";
 import service from "./service.mjs";
 
 const input = service.input();
 const port = service.port();
-const { db } = service.load();
+
 
 const emailProvider = ["resend", "smtp"].includes(input.emailProvider) ? input.emailProvider : "disabled";
 const config = {
@@ -19,13 +19,12 @@ const config = {
   platform: "compute",
   port,
   host: "0.0.0.0",
-  baseUrl: input.publicBaseUrl,
-  resetUrl: input.passwordResetUrl || `${input.publicBaseUrl}/reset-password`,
+  baseUrl: input.publicBaseUrl || service.origin(),
+  resetUrl: input.passwordResetUrl || undefined,
   jwtSecret: input.jwtSecret.expose(),
   emailProvider,
   smtpPort: Number.parseInt(input.smtpPort || "", 10) || 587,
-  dbPoolMax: 10,
-  dbTimeout: 5000,
+  ...loadDatabaseConfig({ MONGODB_URI: input.mongoUri.expose(), MONGODB_DB_NAME: input.mongoDbName || "vehicle_finder", DB_TIMEOUT_MS: "30000" }),
   corsOrigins: String(input.corsOrigins || "").split(",").map((entry) => entry.trim()).filter(Boolean),
 };
 
@@ -38,9 +37,9 @@ const emailEnv = {
   SMTP_SECURE: input.smtpSecure,
 };
 
-const database = createPgDatabase(db.client);
+const database = createDatabase(config);
 const emailService = createEmailService(config, emailEnv);
-const app = createApp({ config, database, emailService, userModel: createPgUserModel(db.client) });
+const app = createApp({ config, database, emailService });
 const server = app.listen(port, "0.0.0.0");
 server.once("listening", () => {
   logger.info("server.started", { port, host: "0.0.0.0", environment: config.environment });

@@ -50,6 +50,16 @@ Existing PostgreSQL data is not copied or deleted by this change. Moving existin
 
 ## Deployment
 
+### Prisma Cloud / Compute
+
+The Composer setup in module.mjs deploys the API using MongoDB Atlas. It does not declare a managed PostgreSQL resource, ORM contract, or SQL migration. Its only required platform variables are MONGODB_URI and JWT_SECRET (at least 32 random bytes). Set both in the preview scope for the setup branch, and separately in production when deploying the default branch. Values saved for preview do not populate production.
+
+Compute reads its platform-assigned origin automatically for verification links. The database name is vehicle_finder and the MongoDB timeout is 30 seconds. Do not paste the Atlas password into source files or commit a dotenv file. Use a separate Atlas database/cluster for previews if they must be isolated from live data.
+
+Email is explicitly disabled in module.mjs until an email provider is available. Registration that needs to send mail returns VERIFICATION_EMAIL_FAILED, and password recovery remains unavailable until its frontend URL is configured. To enable mail, set emailMode in module.mjs to resend or smtp; only that provider's variables are then required. You can bind corsOrigins and passwordResetUrl through the service input when your frontend is ready. There is no need to invent SMTP credentials to deploy an API that is not yet configured to send email.
+
+Build with npm run build before deploying. The workflow builds a fresh dist directory from source. Review any Prisma deployment plan before applying it to an existing project: removing the generated PostgreSQL resource from the code must not be used to delete an existing database containing data you need.
+
 On Railway or Render, configure the environment variables above using a MongoDB service or Atlas. The included Dockerfile starts node server.js directly. The Render Blueprint expects MONGODB_URI and does not provision MongoDB.
 
 Use npm start as the Start Command and remove any old Pre-deploy Command that runs db:migrate. Deployments use /health/live, which checks the HTTP process only. GET /health and /api/db-check ping MongoDB and ensure user indexes are ready; failures return 503 DATABASE_NOT_READY. The root page and Swagger remain available while MongoDB is unavailable.
