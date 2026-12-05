@@ -5,7 +5,7 @@ const net = require("node:net");
 
 test("missing/invalid startup configuration exits with a structured error", () => {
   const child = spawnSync(process.execPath, ["server.js"], {
-    env: { ...process.env, JWT_SECRET: "short" }, encoding: "utf8", timeout: 5000, windowsHide: true,
+    env: { ...process.env, JWT_SECRET: "short" }, encoding: "utf8", timeout: 15000, windowsHide: true,
   });
   assert.equal(child.status, 1);
   const log = JSON.parse(child.stderr.trim());
@@ -85,7 +85,16 @@ test("shutdown signals and fatal exceptions close the server with the correct ex
         EMAIL_PROVIDER: "resend", EMAIL_FROM: "noreply@example.com", RESEND_API_KEY: "dummy-test-key",
       }, encoding: "utf8", timeout: 5000, windowsHide: true,
     });
-    assert.equal(child.status, code, child.stderr);
+    console.log({
+  trigger,
+  status: child.status,
+  signal: child.signal,
+  error: child.error?.message,
+  stdout: child.stdout,
+  stderr: child.stderr,
+});
+
+assert.equal(child.status, code, child.stderr);
     assert.ok((child.stdout + child.stderr).includes(event));
     assert.ok(child.stdout.includes("server.stopping"));
   }

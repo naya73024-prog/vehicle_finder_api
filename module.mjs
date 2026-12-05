@@ -5,7 +5,7 @@ import service from "./service.mjs";
 
 // Enable a provider only after its real sender and credentials are available.
 // This keeps unrelated SMTP/Resend secrets out of the deployment requirements.
-const emailMode = "disabled";
+const emailMode = "smtp";
 
 export default appRoot("finder-api", ({ provision }) => {
   const input = {
