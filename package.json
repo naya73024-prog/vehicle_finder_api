@@ -5,6 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "build": "bun build compute.mjs --target=bun --outfile dist/compute.mjs",
     "dev": "node --watch server.js",
     "test": "node --test",
     "check:syntax": "node scripts/checkSyntax.js",
