@@ -1,6 +1,6 @@
 const AppError = require("../utils/AppError");
 
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 function createUserController(User) {
 
   const getProfile = async (req, res, next) => {
